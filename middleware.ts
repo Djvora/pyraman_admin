@@ -27,7 +27,7 @@ console.log('step2');
   }
 console.log('step3');
 console.log('req:', req);
-const token = req.cookies.get("accesstoken")?.value;
+const token = req.cookies.get("access_token")?.value;
   if (!token) {
     const loginUrl = req.nextUrl.clone();
     loginUrl.pathname = "/auth/login";

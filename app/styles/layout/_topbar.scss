@@ -1,0 +1,282 @@
+.layout-topbar {
+    position: fixed;
+    height: 5rem;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 2rem;
+    background-color: var(--surface-card);
+    transition: left $transitionDuration;
+    display: flex;
+    align-items: center;
+    box-shadow: 0px 3px 5px rgba(0,0,0,.02), 0px 0px 2px rgba(0,0,0,.05), 0px 1px 4px rgba(0,0,0,.08);
+    
+    .layout-topbar-logo {
+        display: flex;
+        align-items: center;
+        color: var(--surface-900);
+        font-size: 1.5rem;
+        font-weight: 500;
+        width: 175px;
+        border-radius: 12px;
+
+        img {
+            height: 2.5rem;
+            margin-right: .5rem;
+        }
+
+        
+    }
+
+    .layout-topbar-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        color: var(--text-color-secondary);
+        border-radius: 50%;
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+        transition: background-color $transitionDuration;
+
+        &:hover {
+            color: var(--text-color);
+            background-color: var(--surface-hover);
+        }
+
+        &:focus {
+            @include focused();
+        }
+
+        i {
+            font-size: 1.5rem;
+        }
+
+        span {
+            font-size: 1rem;
+            display: none;
+        }
+    }
+
+    .layout-menu-button {
+        margin-left: 1rem;
+    }
+
+    .layout-topbar-menu-button {
+        display: none;
+
+        i {
+            font-size: 1.25rem;
+        }
+    }
+
+    .layout-topbar-menu {
+        margin: 0 0 0 auto;
+        padding: 0;
+        list-style: none;
+        display: flex;
+
+        .layout-topbar-button {
+            margin-left: 1rem;
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .layout-topbar {
+        justify-content: space-between;
+
+        .layout-topbar-logo {
+            width: auto;
+            order: 1;
+        }
+
+        .layout-menu-button {
+            margin-left: 0;
+            order: 2;
+        }
+
+        .layout-topbar-menu-button {
+            display: inline-flex;
+            margin-left: 0;
+            order: 3;
+        }
+        .user-avatar-container {
+            order: 3;
+            margin-left: 0;
+        }
+
+        .layout-topbar-menu {
+            margin-left: 0;
+            position: absolute;
+            flex-direction: column;
+            background-color: var(--surface-overlay);
+            box-shadow: 0px 3px 5px rgba(0,0,0,.02), 0px 0px 2px rgba(0,0,0,.05), 0px 1px 4px rgba(0,0,0,.08);
+            border-radius: 12px;
+            padding: 1rem;
+            right: 2rem;
+            top: 5rem;
+            min-width: 15rem;
+            display: none;
+            -webkit-animation: scalein 0.15s linear;
+            animation: scalein 0.15s linear;
+
+            &.layout-topbar-menu-mobile-active {
+                display: block
+            }
+
+            .layout-topbar-button {
+                margin-left: 0;
+                display: flex;
+                width: 100%;
+                height: auto;
+                justify-content: flex-start;
+                border-radius: 12px;
+                // padding: 1rem;
+
+                i {
+                    font-size: 1rem;
+                    margin-right: .5rem;
+                }
+
+                span {
+                    font-weight: medium;
+                    display: block;
+                }
+            }
+        }
+    }
+}
+
+//add custom css
+.layout-menu-button,
+        .layout-topbar-menu-button {
+            display: none !important;
+            /* hidden on desktop */
+        }
+    
+        @media (max-width: 992px) {
+    
+            .layout-menu-button,
+            .layout-topbar-menu-button {
+                display: inline-flex !important;
+                /* visible on mobile */
+            }
+        }
+
+// User Avatar Styles
+.user-avatar-container {
+    position: relative;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 12px;
+    transition: background-color $transitionDuration;
+}
+
+.user-avatar-circle {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    flex-shrink: 0;
+    
+    .p-avatar-text {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+    &:hover{
+        color:#f2632f
+    }
+}
+.user-avatar-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+}
+
+// Hide name on mobile, show tooltip on hover
+@media (max-width: 991px) {
+    .user-avatar-name {
+        display: none;
+    }
+    .user-avatar-arrow {
+        display: none;
+    }
+    .user-avatar-wrapper {
+        position: relative;
+        gap: 0;
+    }
+}
+.user-avatar-arrow {
+    background: none;
+    border: none;
+    color: var(--text-color-secondary);
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform $transitionDuration, color $transitionDuration;
+    flex-shrink: 0;
+    i {
+        font-size: 0.75rem;
+    }
+
+    &:hover {
+        color: var(--text-color);
+    }
+
+    &.user-avatar-arrow-open {
+        transform: rotate(180deg);
+    }
+}
+
+.user-avatar-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    // border-radius: 12px;
+    box-shadow: 0px 3px 5px rgba(0,0,0,.02), 0px 0px 2px rgba(0,0,0,.05), 0px 1px 4px rgba(0,0,0,.08);
+    min-width: 12rem;
+    z-index: 1001; // Higher than sidebar (999) to appear above it
+    padding: 0.5rem 0;
+    animation: scalein 0.15s linear;
+}
+
+.user-avatar-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: background-color $transitionDuration;
+    font-size: 0.875rem;
+    i {
+        font-size: 1rem;
+        color: var(--text-color-secondary);
+    }
+    &:hover {
+        background-color: var(--surface-hover);
+        
+        i {
+            color: var(--text-color);
+        }
+    }
+    &:last-child {
+        border-top:1px solid var(--surface-border);
+    }
+}

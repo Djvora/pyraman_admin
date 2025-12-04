@@ -1,0 +1,323 @@
+.full-width-container {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.p-divider.p-divider-horizontal {
+    margin-left: 1% !important;
+    width: 98% !important;
+    margin: 0 auto !important;
+    padding: 1% 1.25rem;
+}
+
+.container-width {
+    max-width: 100%;
+    padding: 0 1rem;
+}
+
+// Hide separator before first breadcrumb item
+.p-breadcrumb ul li:first-child .p-menuitem-separator {
+    display: none !important;
+}
+
+// Breadcrumb Section - Top Right
+.breadcrumb-list {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    
+    .p-breadcrumb {
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+    
+    .p-breadcrumb .p-breadcrumb-list > li:first-child.p-menuitem-separator {
+        display: none !important;
+    }
+}
+
+.breadcrumb-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.check {
+    background: white;
+}
+
+// Title Section - Below Breadcrumbs, Left Aligned
+.title-section {
+    width: 100%;
+    // margin-bottom: 1rem;
+    padding: 1%;
+    
+    h1, h2, h3, h4, h5, h6 {
+        margin: 0;
+        padding: 0;
+        font-weight: 600 !important;
+        color: var(--text-color, #4b5563);
+        line-height: 1.2;
+        border-bottom: 1px solid var(--surface-border, #dee2e6);
+        padding-bottom: 1%;
+    }
+    
+    h1 {
+        font-size: 20px !important;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+// Action Buttons and Filters Row - Same Line
+.action-filters-row {
+    width: 100%;
+    // margin-bottom: 1.5rem;
+    padding: 1rem;
+    // border-bottom: 1px solid var(--surface-border, #dee2e6);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+// Action Buttons Section - Left Side
+.action-buttons-section {
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.link-button-section,
+.action-button-section {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .p-button{
+    padding: 0.65rem 0.85rem;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    
+    }
+    .p-button-outlined {
+            &:hover {
+                background: var(--primary-color, #6366f1);
+                color: white;
+                border: 1px solid;
+                box-shadow: none;
+            }
+            box-shadow: none;
+        }
+}
+
+// Filters Section - Right Side
+.filters-section {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+// After Heading Section - Show X Entry and Search
+.after-heading-section {
+    width: 100%;
+    padding: 1rem;
+    .p-dropdown-label
+    {
+        overflow: visible;
+    }
+    .p-dropdown{
+        border-radius: 3px;
+        box-shadow: none;
+    }
+    .p-button-outlined {
+            &:hover {
+                background: var(--primary-color, #6366f1);
+                color: white;
+                border: 1px solid;
+                box-shadow: none;
+            }
+            box-shadow: none;
+            border-radius: 3px;
+            padding: 0.65rem 0.85rem;
+
+    }
+}
+
+// Content Section
+.content-section {
+    width: 100%;
+    margin-bottom: 1rem;
+    .card{
+        border: none;
+        padding:1%;
+    }
+}
+
+// Footer Section
+.footer-section {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.footer {
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid var(--surface-border, #dee2e6);
+}
+
+// Active breadcrumb (last item) - primary color highlight
+.active-breadcrumb {
+    span {
+        color: var(--primary-color, #6366f1) !important;
+        font-weight: 600;
+    }
+    
+    .p-menuitem-text {
+        color: var(--primary-color, #6366f1) !important;
+        font-weight: 600;
+    }
+}
+
+.filters-section {
+    .p-dropdown {
+        border: 1px solid var(--primary-color, #6366f1);
+        box-shadow: none;
+        border-radius: 3px;
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .container-width {
+        padding: 0 1rem;
+    }
+    
+    .breadcrumb-list {
+        margin-bottom: 0.75rem;
+        justify-content: flex-start;
+    }
+    
+    .title-section {
+        margin-bottom: 1rem;
+        
+        h1 {
+            font-size: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 1.25rem;
+        }
+        
+        h3 {
+            font-size: 1.125rem;
+        }
+    }
+    
+    .action-filters-row {
+        margin-bottom: 1rem;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 1rem !important;
+    }
+    
+    .action-buttons-section {
+        width: 100%;
+        justify-content: flex-start !important;
+        flex-direction: column;
+        align-items: stretch !important;
+        
+        .link-button-section,
+        .action-button-section {
+            width: 100%;
+            flex-direction: column;
+            
+            .p-button {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    }
+    
+    .filters-section {
+        width: 100%;
+        justify-content: flex-start !important;
+        flex-direction: column;
+        align-items: stretch !important;
+        
+        .p-dropdown {
+            width: 100% !important;
+        }
+    }
+    
+    .after-heading-section {
+        margin-bottom: 1rem;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 1rem !important;
+        .p-dropdown{
+               .p-dropdown-label{
+                overflow: visible;
+            }
+            border-radius: 3px;
+            box-shadow: none;
+        }
+        > div {
+            width: 100%;
+            
+            .p-dropdown,
+            .p-inputtext {
+                width: 100% !important;
+             
+            }
+            
+        }
+        .p-button-outlined {
+            &:hover {
+                background: var(--primary-color, #6366f1);
+                color: white;
+                border: 1px solid;
+                box-shadow: none;
+            }
+            box-shadow: none;
+            border-radius: 3px;
+            padding: 0.65rem 0.85rem;
+
+        }
+        
+    }
+}
+
+@media (max-width: 480px) {
+    .container-width {
+        padding: 0 0.75rem;
+    }
+    
+    .title-section {
+        h1 {
+            font-size: 1.25rem;
+        }
+    }
+    
+    .action-filters-row {
+        gap: 0.75rem;
+    }
+    
+    .action-buttons-section,
+    .filters-section {
+        gap: 0.5rem;
+    }
+}
+

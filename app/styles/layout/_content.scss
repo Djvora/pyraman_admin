@@ -1,0 +1,15 @@
+.layout-main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+    padding: 7rem 1rem 2rem 1rem;
+    transition: margin-left $transitionDuration;
+    background-image: url('../../../public/assets/images/diamond-bg-right.png');
+    background-repeat: no-repeat;
+    background-position: bottom right;
+}
+
+.layout-main {
+    flex: 1 1 auto;
+}

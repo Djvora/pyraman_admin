@@ -1,0 +1,232 @@
+/* ---------------------------
+   GLOBAL RESET + BASE
+----------------------------*/
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #fbf9ee;
+  background-image: url('/assets/images/diamond-bg-right.png');
+  background-repeat: no-repeat;
+  background-position: bottom right;
+}
+
+.login-page-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer wrapper */
+.loginrow {
+  width: 90%;
+  padding: 40px 20px;     /* mobile default */
+  box-sizing: border-box;
+}
+
+/* MAIN CONTAINER */
+.logincol {
+  background: #fff;
+  display: flex;
+  flex-direction: column;  /* mobile-first */
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0px;
+}
+
+/* ---------------------------
+   LEFT IMAGE
+----------------------------*/
+.loginleftimg {
+  width: 100%;
+  height: 40vh;
+  min-height: 220px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------------------------
+   RIGHT FORM
+----------------------------*/
+.loginfrm {
+  width: 100%;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------------------------
+   LOGO RESPONSIVE
+----------------------------*/
+.logologin {
+  width: 100%;
+  max-width: 249px;   /* never exceed real resolution */
+  text-align: left;
+  margin-bottom: 50px;
+  margin-left: -1rem;
+}
+
+.logo-img {
+  width: 100%;
+  height: auto;
+}
+
+/* WELCOME TEXT */
+.welcome-text {
+  color: #3b3b3b;
+  width: 100%;
+  font-size: 15px;
+  text-transform: uppercase !important;
+  max-width: 380px;
+  text-align: left;   /* or center, based on your need */
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+/* ---------------------------
+   FORM FIELDS
+----------------------------*/
+.form-group {
+  width: 100%;
+  max-width: 380px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.icon-left {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #faa61a;
+  font-size: 15px;
+  z-index: 2;
+}
+
+.p-inputtext,
+.p-password input {
+  width: 100% !important;
+  padding: 11px 15px 11px 40px !important;
+  border-radius: 0px;
+  box-sizing: border-box;
+}
+
+/* REMEMBER + FORGOT */
+.form-row-between {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #3b78ff;
+  cursor: pointer;
+}
+
+/* LOGIN BTN */
+.login-btn {
+  width: 100%;
+  max-width: 380px;
+  background: #5b57f7;
+  color: #fff;
+  padding: 13px;
+  border-radius: 0px;
+  border: none;
+  font-size: 16px;
+}
+
+/* Ensure PrimeReact password full width */
+.p-password {
+  display: flex !important;
+  align-items: center !important;
+  width: 100%;
+}
+
+/* Prevent toggle icon from shifting when red error border appears */
+.p-password .p-password-toggle {
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+
+ .linkexpiredtext1
+    {
+        margin-top: 173px !important;
+        font-size: 15px !important;
+        display: flex !important;
+        font-weight: bold;
+    }
+    .linkexpiredtext2
+    {
+        margin-top: 20px !important;
+        font-size: 12px !important;
+        display: flex !important; 
+        margin-left: 2rem;
+    }
+/* ---------------------------
+   TABLET (600px - 991px)
+----------------------------*/
+@media (min-width: 600px) and (max-width: 991px) {
+  .loginrow {
+    padding: 50px 60px;
+  }
+
+  .logologin {
+    max-width: 249px;
+  }
+
+  .loginleftimg {
+    height: 45vh;
+  }
+}
+
+/* ---------------------------
+   LAPTOP + DESKTOP
+----------------------------*/
+@media (min-width: 992px) {
+  .logincol {
+    flex-direction: row;
+    min-height: 84vh;
+  }
+
+  .loginrow {
+    padding: 46px 180px;;
+  }
+
+  .loginleftimg {
+    width: 50%;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .loginfrm {
+    width: 50%;
+    padding: 60px 85px;
+  }
+
+  .logologin {
+    max-width: 249px;
+  }
+}
+
+/* ---------------------------
+   LARGE DESKTOP (1200px+)
+----------------------------*/
+@media (min-width: 1200px) {
+  .logologin {
+    max-width: 249px;
+  }
+}
